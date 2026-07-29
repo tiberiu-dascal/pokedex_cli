@@ -1,7 +1,16 @@
 package main
 
-import "fmt"
+import "github.com/tiberiu-dascal/pokedex_cli/internal/pokeapi"
+
+type config struct {
+	pokeapiClient       pokeapi.Client
+	nextLocationAreaURL *string
+	prevLocationAreaURL *string
+}
 
 func main() {
-	fmt.Println("Hello World!")
+	cfg := config{
+		pokeapiClient: pokeapi.NewClient(),
+	}
+	startRepl(&cfg)
 }
